@@ -1,0 +1,17 @@
+# Core AI Agent Framework
+crewai>=0.1.0
+
+# Language Model Integration
+langchain>=0.1.0
+langchain-openai>=0.0.2
+
+# Environment Configuration
+python-decouple>=3.8
+python-dotenv>=1.0.0
+
+# HTTP Requests
+requests>=2.31.0
+
+# Optional: Local LLM Support (Ollama)
+# Uncomment if using local models
+# ollama>=0.1.0

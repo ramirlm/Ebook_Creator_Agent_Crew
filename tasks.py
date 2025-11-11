@@ -1,5 +1,11 @@
-# To know more about the Task class, visit: https://docs.crewai.com/concepts/tasks
-from crewai import Task
+"""
+Custom task definitions for the CrewAI framework.
+
+To know more about the Task class, visit: https://docs.crewai.com/concepts/tasks
+"""
+
+from typing import Any
+from crewai import Task, Agent
 from textwrap import dedent
 
 
@@ -67,38 +73,109 @@ Key Steps for Task Creation:
 
 
 class CustomTasks:
-    def __tip_section(self):
+    """
+    A class to define and manage custom tasks for AI agents.
+
+    This class provides task definitions that can be assigned to agents
+    to accomplish specific objectives as part of a crew workflow.
+    """
+
+    def __tip_section(self) -> str:
+        """
+        Return an incentive message to encourage high-quality work.
+
+        Returns:
+            str: Motivational message for the agent
+        """
         return "If you do your BEST WORK, I'll give you a $10,000 commission!"
 
-    def task_1_name(self, agent, var1, var2):
+    def research_task(self, agent: Agent, topic: str, focus_areas: str = "") -> Task:
+        """
+        Create a research task for gathering and analyzing information.
+
+        Args:
+            agent: The agent responsible for this task
+            topic: The main topic to research
+            focus_areas: Optional specific areas to focus on during research
+
+        Returns:
+            Task: Configured research task
+        """
         return Task(
             description=dedent(
                 f"""
-            Do something as part of task 1
-            
-            {self.__tip_section()}
-    
-            Make sure to use the most recent data as possible.
-    
-            Use this variable: {var1}
-            And also this variable: {var2}
-        """
+                **Task**: Comprehensive Research on {topic}
+
+                **Description**:
+                Conduct thorough research on the topic: "{topic}"
+
+                Your research should include:
+                1. Search for the most recent and relevant information
+                2. Gather data from multiple credible sources
+                3. Identify key trends, patterns, and insights
+                4. Verify accuracy of information from multiple sources
+                5. Summarize findings in a clear, structured format
+
+                {f"**Focus Areas**: {focus_areas}" if focus_areas else ""}
+
+                {self.__tip_section()}
+
+                **Important**: Use the most recent data available and cite your sources.
+                """
             ),
-            expected_output="The expected output of the task",
+            expected_output=dedent("""
+                A comprehensive research report including:
+                - Executive summary of findings
+                - Key insights and trends
+                - Data points with sources
+                - Relevant statistics and facts
+                - Recommendations based on research
+            """),
             agent=agent,
         )
 
-    def task_2_name(self, agent):
+    def analysis_task(
+        self, agent: Agent, data_description: str = "the research findings"
+    ) -> Task:
+        """
+        Create an analysis task for processing and interpreting data.
+
+        Args:
+            agent: The agent responsible for this task
+            data_description: Description of what data to analyze
+
+        Returns:
+            Task: Configured analysis task
+        """
         return Task(
             description=dedent(
                 f"""
-            Take the input from task 1 and do something with it.
-                                       
-            {self.__tip_section()}
+                **Task**: Data Analysis and Interpretation
 
-            Make sure to do something else.
-        """
+                **Description**:
+                Analyze {data_description} and provide actionable insights.
+
+                Your analysis should include:
+                1. Review all provided data and information
+                2. Identify patterns, trends, and anomalies
+                3. Perform relevant calculations if needed
+                4. Compare data points and draw correlations
+                5. Generate insights and recommendations
+
+                {self.__tip_section()}
+
+                **Important**: Be thorough and ensure all calculations are accurate.
+                Present your findings in a clear, actionable format.
+                """
             ),
-            expected_output="The expected output of the task",
+            expected_output=dedent("""
+                A detailed analysis report including:
+                - Summary of analyzed data
+                - Key findings and patterns
+                - Relevant calculations and metrics
+                - Data-driven insights
+                - Actionable recommendations
+                - Visualizations or tables (if applicable)
+            """),
             agent=agent,
         )
